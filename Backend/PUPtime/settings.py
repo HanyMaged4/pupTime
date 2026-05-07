@@ -61,6 +61,7 @@ INSTALLED_APPS = [
     'rest_framework.authtoken',
     'drf_yasg',
     'test_voice',
+    'social_task',
 ]
 
 REST_FRAMEWORK = {
@@ -186,5 +187,7 @@ AUTHENTICATION_BACKENDS = [
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 #firebase_fcm_settings
-cred = credentials.Certificate("./firebase_adminsdk.json")
-firebase_admin.initialize_app(cred)
+import os
+if os.path.exists("./firebase_adminsdk.json"):
+    cred = credentials.Certificate("./firebase_adminsdk.json")
+    firebase_admin.initialize_app(cred)
